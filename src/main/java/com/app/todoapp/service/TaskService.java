@@ -2,6 +2,7 @@ package com.app.todoapp.service;
 
 import com.app.todoapp.model.Task;
 import com.app.todoapp.repository.TaskRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +25,7 @@ public class TaskService {
                 .build();
         taskRepository.save(task);
     }
-
+    @Transactional
     public void deleteTask(Long id) {
         if (taskRepository.existsById(id)) {
             taskRepository.deleteById(id);
@@ -32,7 +33,7 @@ public class TaskService {
             throw new IllegalArgumentException("Task not found with id: " + id);
         }
     }
-
+    @Transactional
     public void toggleTask(Long id) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid task id: " + id));
