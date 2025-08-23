@@ -7,33 +7,58 @@
 </head>
 <body class="bg-light">
 <div class="container mt-5">
-    <h1 class="text-center text-primary mb-4 fw-bold">Todo Application</h1>
+    <!-- Heading -->
+    <h1 class="text-center text-primary mb-4 fw-bold display-5">
+        ✅ Todo Application
+    </h1>
 
-    <div class="card shadow-sm p-4 rounded-4 border-0">
+    <!-- Card -->
+    <div class="card shadow-lg p-4 rounded-4 border-0">
+        <!-- Form -->
         <form action="/tasks/create" method="post" class="row g-2">
             <div class="col-9">
-                <input type="text" name="title" placeholder="Add a new task" class="form-control rounded-3 p-2" required>
+                <input type="text" name="title" placeholder="✍️ Add a new task"
+                       class="form-control rounded-3 p-2 border-primary shadow-sm" required>
             </div>
-            <div class="col-3">
-                <button type="submit" class="btn btn-primary w-100 rounded-3 fw-semibold">Add</button>
+            <div class="col-3 d-grid">
+                <button type="submit" class="btn btn-primary rounded-3 fw-semibold shadow-sm">
+                    ➕ Add
+                </button>
             </div>
         </form>
 
+        <!-- Task List -->
         <div class="mt-4">
             <th:block th:each="task : ${tasks}">
-                <div class="alert alert-secondary mb-2 d-flex justify-content-between align-items-center rounded-3">
-                    <span th:classappend="${task.completed} ? 'text-decoration-line-through text-muted fst-italic'"
+                <div class="d-flex justify-content-between align-items-center p-3 mb-2
+                            bg-light border rounded-3 shadow-sm task-item">
+
+                    <!-- Task Title -->
+                    <span th:classappend="${task.completed} ?
+                          'text-decoration-line-through text-muted fst-italic' : 'fw-semibold text-dark'"
                           th:text="${task.title}">Task Title</span>
+
+                    <!-- Actions -->
                     <div>
                         <a th:href="@{/tasks/{id}/toggle(id=${task.id})}"
-                           class="text-primary fw-medium text-decoration-none me-2">Toggle</a>
+                           class="btn btn-sm btn-outline-success rounded-3 me-2">✔ Toggle</a>
                         <a th:href="@{/tasks/{id}/delete(id=${task.id})}"
-                           class="text-danger fw-medium text-decoration-none">Delete</a>
+                           class="btn btn-sm btn-outline-danger rounded-3">🗑 Delete</a>
                     </div>
                 </div>
             </th:block>
         </div>
     </div>
 </div>
+
+<!-- Small Hover Effect -->
+<style>
+    .task-item:hover {
+        background-color: #f8f9fa;
+        transform: scale(1.01);
+        transition: all 0.2s ease-in-out;
+    }
+</style>
+
 </body>
 </html>
